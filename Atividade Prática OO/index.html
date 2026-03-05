@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!-- Define que o documento está usando HTML5 -->
+
+<html lang="pt-br">
+<!-- Início do documento HTML e definição do idioma como português do Brasil -->
+
+<head>
+<meta charset="UTF-8">
+<!-- Define o padrão de caracteres (permite acentos corretamente) -->
+
+<title>Cadastro Inteligente</title>
+<!-- Título da aba do navegador -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<!-- Importação da fonte Poppins do Google Fonts -->
+
+<style>
+/* =========================
+   RESET GLOBAL
+========================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+/* =========================
+   ESTILO DO BODY
+========================= */
+body{
+  background: linear-gradient(135deg,#4e73df,#1cc88a);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* =========================
+   TEMA DARK
+========================= */
+body.dark{
+  background:#1e1e1e;
+}
+
+/* =========================
+   CONTAINER PRINCIPAL
+========================= */
+.container{
+  background:white;
+  width:950px;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+body.dark .container{
+  background:#2b2b2b;
+  color:white;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:20px;
+  color:#4e73df;
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+.form{
+  display:flex;
+  gap:10px;
+  margin-bottom:5px;
+}
+
+input{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  flex:1;
+}
+
+button{
+  padding:10px 15px;
+  border:none;
+  border-radius:8px;
+  background:#4e73df;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#2e59d9;
+}
+
+/* =========================
+   MENSAGENS DE ERRO
+========================= */
+small{
+  color:red;
+  display:block;
+  margin-bottom:10px;
+  font-size:13px;
+}
+
+/* =========================
+   ÁREA DA CÂMERA
+========================= */
+.video-area{
+  text-align:center;
+  margin:20px 0;
+}
+
+video{
+  border-radius:10px;
+  border:3px solid #4e73df;
+}
+
+/* =========================
+   DRAG AREA
+========================= */
+.drag-area{
+  border:2px dashed #1cc88a;
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+  margin-top:20px;
+}
+
+/* =========================
+   GRID DE CARDS
+========================= */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+
+.card{
+  background:#f8f9fc;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+.card img{
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:10px;
+}
+
+.dark{
+  background-color:#121212;
+  color:white;
+}
+
+.dark .card{
+  color:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<!-- Container principal da aplicação -->
+
+<h1>Cadastro Inteligente</h1>
+
+<!-- =========================
+     FORMULÁRIO DE CADASTRO
+========================= -->
+
+<div class="form">
+
+<input type="text" id="nome" placeholder="Nome">
+<!-- Campo para digitar nome -->
+
+<input type="number" id="idade" placeholder="Idade">
+<!-- Campo para digitar idade -->
+
+<button onclick="cadastrar()">Cadastrar</button>
+<!-- Botão que chama função cadastrar() no JS -->
+
+</div>
+
+<!-- =========================
+     MENSAGENS DE ERRO
+========================= -->
+
+<small id="erroNome"></small>
+<!-- Mensagem de erro do nome -->
+
+<small id="erroIdade"></small>
+<!-- Mensagem de erro da idade -->
+
+
+<!-- =========================
+     CONTROLES DO SISTEMA
+========================= -->
+
+<div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+
+<button onclick="ordenarIdade()">Ordenar por Idade</button>
+<!-- Botão para ordenar usuários -->
+
+<button onclick="alternarTema()">Tema Dark/Light</button>
+<!-- Botão para mudar tema -->
+
+<button onclick="limparTodos()">Limpar Todos</button>
+<!-- Botão para limpar todos os registros -->
+
+</div>
+
+
+<!-- =========================
+     BUSCA E FILTRO
+========================= -->
+
+<div style="margin-top:15px; display:flex; gap:10px;">
+
+<input type="text" id="filtroNome" placeholder="Filtrar Por Nome" onkeyup="filtrarNome()">
+<!-- Campo de filtro automático -->
+
+<input type="text" id="buscaNome" placeholder="Buscar nome">
+<!-- Campo para busca manual -->
+
+<button onclick="buscarNome()">Buscar</button>
+<!-- Botão de busca -->
+
+</div>
+
+
+<!-- ===============================
+ESTATÍSTICAS EM TEMPO REAL
+=============================== -->
+
+<div class="estatisticas">
+
+  <h2>Estatísticas</h2>
+
+  <p id="totalUsuarios">👥 Total usuários: 0</p>
+
+  <p id="mediaIdade">📊 Média de idade: 0</p>
+
+  <p id="maiorIdade">👨‍🦰 Maior idade: 0</p>
+
+  <p id="menorIdade">👶 Menor idade: 0</p>
+
+</div>
+
+
+<!-- =========================
+     ÁREA DA CÂMERA E APIs
+========================= -->
+
+<div class="video-area">
+
+<video id="video" width="250" autoplay></video>
+<!-- Exibe a câmera em tempo real -->
+
+<br>
+
+<button onclick="ativarCamera()">Ativar Câmera</button>
+<!-- Chama API de mídia -->
+
+<button onclick="capturarFoto()">Capturar Foto</button>
+<!-- Captura frame do vídeo -->
+
+<p id="statusLocalizacao"></p>
+<!-- Mostra status da localização -->
+
+<canvas id="canvas" style="display:none;"></canvas>
+<!-- Canvas oculto usado para transformar vídeo em imagem -->
+
+</div>
+
+
+<!-- =========================
+     ÁREA DE DRAG
+========================= -->
+
+<div class="drag-area" id="dragArea">
+Arraste a foto capturada aqui
+</div>
+
+
+<!-- =========================
+     LISTA DE USUÁRIOS
+========================= -->
+
+<h2 style="margin-top:20px;">Usuários Cadastrados</h2>
+
+<div class="cards" id="listaUsuarios"></div>
+<!-- Aqui os cards são inseridos dinamicamente via JavaScript -->
+
+</div>
+
+<!-- Conecta com o arquivo JavaScript -->
+<script src="script.js"></script>
+<div style="margin-top:15px; display:flex; gap:10px;">
+    <input type="text" id="filtroNome" placeholder="Filtrar Por Nome" onkeyup="filtrarNome()">
+    <input type="text" id="buscaNome" placeholder="Buscar nome">
+    <button onclick="buscarNome()">Buscar</button>
+    
+    <button id="btnFiltroFavoritos" onclick="filtrarFavoritos()" style="background-color: #f6c23e;">
+        ⭐ Mostrar Apenas Favoritos
+    </button>
+</div>
+
+</body>
+</html>
